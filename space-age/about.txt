@@ -1,0 +1,70 @@
+Introduction
+The year is 2525 and you've just embarked on a journey to visit all planets in the Solar System (Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune). The first stop is Mercury, where customs require you to fill out a form (bureaucracy is apparently not Earth-specific). As you hand over the form to the customs officer, they scrutinize it and frown. "Do you really expect me to believe you're just 50 years old? You must be closer to 200 years old!"
+
+Amused, you wait for the customs officer to start laughing, but they appear to be dead serious. You realize that you've entered your age in Earth years, but the officer expected it in Mercury years! As Mercury's orbital period around the sun is significantly shorter than Earth, you're actually a lot older in Mercury years. After some quick calculations, you're able to provide your age in Mercury Years. The customs officer smiles, satisfied, and waves you through. You make a mental note to pre-calculate your planet-specific age before future customs checks, to avoid such mix-ups.
+
+.....................................................
+
+Instructions
+Given an age in seconds, calculate how old someone would be on a planet in our Solar System.
+
+One Earth year equals 365.25 Earth days, or 31,557,600 seconds. If you were told someone was 1,000,000,000 seconds old, their age would be 31.69 Earth-years.
+
+For the other planets, you have to account for their orbital period in Earth Years:
+
+Planet	Orbital period in Earth Years
+Mercury	0.2408467
+Venus	0.61519726
+Earth	1.0
+Mars	1.8808158
+Jupiter	11.862615
+Saturn	29.447498
+Uranus	84.016846
+Neptune	164.79132
+
+
+Note
+The actual length of one complete orbit of the Earth around the sun is closer to 365.256 days (1 sidereal year). The Gregorian calendar has, on average, 365.2425 days. While not entirely accurate, 365.25 is the value used in this exercise. See Year on Wikipedia for more ways to measure a year.
+
+Topics
+Some Rust topics you may want to read about while solving this problem:
+
+Traits, both the From trait and implementing your own traits
+
+Default method implementations for traits
+
+Macros, the use of a macro could reduce boilerplate and increase readability for this exercise. For instance, a macro can implement a trait for multiple types at once, though it is fine to implement years_during in the Planet trait itself. A macro could define both the structs and their implementations. Info to get started with macros can be found at:
+
+The Macros chapter in The Rust Programming Language
+an older version of the Macros chapter with helpful detail
+Rust By Example
+How to debug
+When a test fails, a message is displayed describing what went wrong and for which input. You can also use the fact that anything printed to "standard out" will be shown too. You can write to standard out using println!:
+
+println!("Debug message");
+Use braces {} to print the value of a variable or expression:
+
+let secret_number = 4321;
+println!("My banking password is {}, which is better than {}.", secret_number, 1200 + 34);
+Note that not all types can be printed this way, only the ones that can be presented to users unambiguously. For example, vectors (lists) cannot be printed like this, because it's not clear how a vector should be displayed to users! For these other types, you can tell the println! macro to use debug-formatting with: {:?}. This representation is only intended to be seen by developers. An example:
+
+let words = vec!["hello", "world"];
+println!("words that are often combined: {:?}", words);
+There is even the handy dbg! macro, which can be used to debug large expressions inline, without having to pick it apart into separate variable declarations.
+
+Assume we have the following expression:
+
+"hello world".split(' ').collect::<Vec<_>>().join("-")
+Now we would like to see what the call to collect returns. We could do the following:
+
+let my_temporary_debug_variable = "hello world".split(' ').collect::<Vec<_>>();
+println!("{:?}", my_temporary_debug_variable);
+my_temporary_debug_variable.join("-")
+But that's tedious! We don't wan't to rewrite our nice expressions just to be able to debug them. Please welcome to the stage: dbg!
+
+dbg!(
+    "hello world".split(' ').collect::<Vec<_>>()
+).join("-")
+The whitespace is only for clarity. You can wrap any expression in dbg!(), which will print that value (with debug-formatting). Afterwards you can keep using the value in a larger expression, as if the dbg! wasn't even there.
+
+Happy debugging!
